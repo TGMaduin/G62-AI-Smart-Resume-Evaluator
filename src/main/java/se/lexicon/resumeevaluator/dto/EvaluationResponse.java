@@ -1,11 +1,29 @@
 package se.lexicon.resumeevaluator.dto;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.util.List;
 
 public record EvaluationResponse(
-        int matchScore,
+
+        @NotNull
+        @Min(0)
+        @Max(100)
+        Integer matchScore,
+
+        @NotBlank
         String summary,
-        List<String> strengths,
-        List<String> missingSkills,
-        List<String> recommendations
+
+        @NotNull
+        List<@NotBlank String> strengths,
+
+        @NotNull
+        List<@NotBlank String> missingSkills,
+
+        @NotNull
+        List<@NotBlank String> recommendations
+
 ) {}

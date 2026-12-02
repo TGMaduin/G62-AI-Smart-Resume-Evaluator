@@ -1,0 +1,9 @@
+### Evaluate resume
+
+POST http://localhost:8080/api/resumes/evaluate
+Content-Type: application/json
+
+{
+  "resumeText": "Java developer with two years of experience in Java, Spring Boot, REST APIs, MySQL and Git. Basic knowledge of HTML and CSS.",
+  "jobDescriptionText": "We are looking for a Java developer with experience in Spring Boot, REST APIs, PostgreSQL, Docker, React and Git. Experience with automated testing is desirable."
+}

@@ -15,6 +15,7 @@ public class ResumeEvaluationService {
     private final ChatClient chatClient;
     private final Resource evaluationTemplate;
     private final Validator validator;
+    private final PrivacyService privacyService;
 
     public ResumeEvaluationService(
             ChatClient.Builder builder,
@@ -22,7 +23,8 @@ public class ResumeEvaluationService {
             Resource systemPrompt,
             @Value("classpath:prompts/resume-evaluation.st")
             Resource evaluationTemplate,
-            Validator validator) {
+            Validator validator,
+            PrivacyService privacyService) {
 
         this.chatClient = builder
                 .defaultSystem(systemPrompt)
@@ -30,9 +32,16 @@ public class ResumeEvaluationService {
 
         this.evaluationTemplate = evaluationTemplate;
         this.validator = validator;
+        this.privacyService = privacyService;
     }
 
     public EvaluationResponse evaluate(EvaluationRequest request) {
+
+        String resumeText =
+                privacyService.redact(request.resumeText());
+
+        String jobDescriptionText =
+                privacyService.redact(request.jobDescriptionText());
 
         EvaluationResponse response;
 
@@ -40,9 +49,9 @@ public class ResumeEvaluationService {
             response = chatClient.prompt()
                     .user(prompt -> prompt
                             .text(evaluationTemplate)
-                            .param("resumeText", request.resumeText())
+                            .param("resumeText", resumeText)
                             .param("jobDescriptionText",
-                                    request.jobDescriptionText()))
+                                    jobDescriptionText))
                     .call()
                     .entity(EvaluationResponse.class);
 
